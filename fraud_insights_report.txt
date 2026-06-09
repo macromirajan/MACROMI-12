@@ -1,0 +1,43 @@
+UPI Fraud Analysis Report
+Generated on: 2026-06-08 20:54:37
+============================================================
+
+1. STRONGEST FRAUD INDICATORS
+   ─────────────────────────────────────────────────
+   • Multiple device changes (≥3): Highest fraud correlation
+   • Rapid transaction bursts: Unusually high frequency per session
+   • High-value transfers (>95th percentile): Above ₹6640
+   • New accounts (<30 days) making large payments
+
+2. ARE HIGH-VALUE TRANSACTIONS ALWAYS RISKY?
+   ─────────────────────────────────────────────────
+   • NO. High-value alone is not sufficient.
+   • But: HIGH-VALUE + NEW ACCOUNT + LATE NIGHT = Very High Risk
+   • Fraud rate for high-value transactions: 80.4%
+
+3. SUSPICIOUS USER BEHAVIORS
+   ─────────────────────────────────────────────────
+   • Switching devices frequently (possibly compromised accounts)
+   • Making multiple rapid transactions within a short period
+   • Transacting between midnight and 4 AM
+   • Sudden location changes combined with high amounts
+
+4. SEGMENTS REQUIRING MONITORING
+   ─────────────────────────────────────────────────
+   HIGH RISK:
+     → Account age < 30 days + transaction > median amount
+     → Users with 3+ device changes in last 30 days
+     → Users with transaction frequency in top 5%
+   MEDIUM RISK:
+     → Night transactions (12am–4am)
+     → Sudden location changes
+
+5. RECOMMENDATIONS FOR FRAUD TEAMS
+   ─────────────────────────────────────────────────
+   ✓ RULE 1: Auto-flag transactions > ₹6640 from accounts < 30 days old
+   ✓ RULE 2: Trigger OTP step-up auth for 3+ device changes in 24h
+   ✓ RULE 3: Rate-limit transactions for users exceeding frequency threshold
+   ✓ RULE 4: Enhanced monitoring for night-time (12am–4am) transactions
+   ✓ RULE 5: Geo-velocity checks — flag if location change > 500km in <1h
+   ✓ RULE 6: Apply ML risk scoring combining ALL signals into a fraud score
+   ✓ RULE 7: Quarterly model retraining as fraud patterns evolve
